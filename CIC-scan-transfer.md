@@ -92,7 +92,7 @@ ERROR with DICOM transfer: see /data/lepage/LAM/logs/1234_Scan1_dicom_transfer.l
 ```
 PROBLEM: Something went wrong with rsync and conversion was skipped.
 
-SOLUTION: `cat /data/${PIname}/${studyname}/logs/1234_Scan1_dicom_transfer.log` to view rsync log and diagnose (e.g., lost connection). **You will need to re-run the transfer for this subject within the two-week time window.**
+SOLUTION: `cat /data/${PIname}/${studyname}/logs/1234_Scan1_dicom_transfer.log` to view rsync log and diagnose (e.g., lost connection). **You will need to re-run the transfer for this subject!**
 
 ### WARNINGS
 
