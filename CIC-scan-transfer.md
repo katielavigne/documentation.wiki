@@ -193,3 +193,27 @@ chmod -fR 770 /project/def-${groupname}/${studyname}/minc
 When complete, logout (`exit`).
 
 ## 7. Update QC database
+See this [QC database example](https://docs.google.com/spreadsheets/d/1fN5c0LxHhyDbUySpYfvd2gyQHJUmEUtZTD0GwYK-9fk/edit?usp=sharing) and feel free to copy and modify it for your needs.
+
+You must update all sheets of the QC database for each subject you transfer and cross-reference some sections with the paper/assessment files. Add a row for that subject/timepoint in the appropriate place **in each sheet**.
+
+For the Scan Info Sheet, fill out the "Full ID", "Subject ID", and "Timepoint" cells.
+
+For Scan Date (yyyymmdd), check the paper files and cross-reference with a scan (`module load minc-toolkit; mincheader filename | grep study:start_date`) to get the date of acquisition for that subject. You can choose any scan type unless you know they were not acquired on the same date. If there are two scan visits, put the earlier date in and make a note in the scan notes section.
+
+For Scan Notes, copy and paste any relevant comments from the paper file.
+
+Check `ls /data/${PIname}/${studyname}` on the CIC to check which scans were acquired and confirm this is consistent with the paper file. If they are inconsistent, you must figure out whether it is a transfer issue or a mistake on the paper file.
+
+In the QC database, for each acquisition type, enter the selected filename. You can use `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*` to see which scans are available and copy/paste the linked file names (after the arrow). You should have already dealt with multiple scans, but if you haven't, do that first. Here are the appropriate commands for each scan type (replace `1234` and `1` with your subjectID and visitID):
+MPRAGE: `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*`
+MP2RAGE: `ls -la /data/${PIname}/${studyname}/minc-output/qt1/*1234_1*`
+T2w: `ls -la /data/${PIname}/${studyname}/minc-output/t2w/*1234_1*`
+Resting State: `ls -la /data/${PIname}/${studyname}/bids/*1234/*1/func`
+GRE Field Map: `ls -la /data/${PIname}/${studyname}/bids/*1234/*1/fmap`
+DWI: `ls -la /data/${PIname}/${studyname}/bids/*1234/*1/dwi`
+
+If you receive a "No such file or directory" error, the scan was either not acquired or was not linked properly. If it was acquired, `ls /data/${PIname}/${studyname}/minc-output/1234/Scan1` directory to see what went wrong. If there is a scan there, but not linked, link it now:
+```
+ln -sv /data/${PIname}/${studyname}/raw-minc/1234/Scan1/1234_1_T2W_space_10.mnc /data/${PIname}/${studyname}/minc-output/t2w/1234_1_T2.mnc
+```
