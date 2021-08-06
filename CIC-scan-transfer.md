@@ -77,7 +77,7 @@ PROBLEM: You are not logged into a workstation (only relevant for remote users).
 SOLUTION: `ssh cicws05`
 
 ```
-ERROR with DICOM transfer: see /data/${PIname}/${studyname}/logs/1234_Scan1_dicom_transfer.log
+ERROR with DICOM transfer: see /data/lepage/LAM/logs/1234_Scan1_dicom_transfer.log
 ```
 PROBLEM: Something went wrong with rsync and conversion was skipped.
 
