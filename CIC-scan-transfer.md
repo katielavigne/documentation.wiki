@@ -203,9 +203,9 @@ For Scan Date (yyyymmdd), check the paper files and cross-reference with a scan 
 
 For Scan Notes, copy and paste any relevant comments from the paper file.
 
-Check `ls /data/${PIname}/${studyname}` on the CIC to check which scans were acquired and confirm this is consistent with the paper file. If they are inconsistent, you must figure out whether it is a transfer issue or a mistake on the paper file.
+Check `ls /data/${PIname}/${studyname}` on the CIC to check which scans were acquired and confirm this is consistent with the paper file. If they are inconsistent, you must figure out whether it is a transfer issue or a mistake on the paper file and fix it.
 
-In the QC database, for each acquisition type, enter the selected filename. You can use `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*` to see which scans are available and copy/paste the linked file names (after the arrow). You should have already dealt with multiple scans, but if you haven't, do that first. Here are the appropriate commands for each scan type (replace `1234` and `1` with your subjectID and visitID):
+In the QC database, for each acquisition type, enter the selected filename for that acquisition. You can use `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*` to see which scans are available and copy/paste the linked file name (after the arrow) excluding the extension. **For minc files, you should also exclude the final number as well (e.g., _1.mnc) as this is the file number and you only want to past up to the acquisition number.** You should have already dealt with multiple scans, but if you haven't, do that first. Here are the appropriate commands for each scan type (replace `1234` and `1` with your subjectID and visitID):
 * MPRAGE: `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*`
 * MP2RAGE: `ls -la /data/${PIname}/${studyname}/minc-output/qt1/*1234_1*`
 * T2w: `ls -la /data/${PIname}/${studyname}/minc-output/t2w/*1234_1*`
