@@ -165,7 +165,8 @@ sub-1234_ses-1_acq-b2000PA_run-1_dwi.nii.gz / .json / .bval / .bvec
 #### MULTIPLE RUNS
 > If there are multiple runs (e.g., run-2), you need to check which is the correct one to use. This could involve checking the scan notes and visually inspecting the images to see which is better quality or less motion. For fmap, which will have two sets of files if the optional high risk scan sequence was done (LAM study only), use `ls -la` to see which files they are linking to and choose the acquisition numbers (e.g., 6/7) that are just before the linked resting state scan (e.g., 8). In some cases, they may not be the acquisition numbers just before but they should be very close (only a few off). Delete the files that should not be included (these are just links so you won't delete actual data):
 ```
-ls -la /data/${PIname}/${studyname}/bids/sub-1234/ses-1/fmap
+cd /data/${PIname}/${studyname}/bids/sub-1234/ses-1/fmap
+ls -la
 rm /data/${PIname}/${studyname}/bids/sub-1234/ses-1/fmap/*run-2*
 ```
 > If you deleted run 1 you have to rename run 2 to run 1: `rename 's/run-2/run-1/' *`
