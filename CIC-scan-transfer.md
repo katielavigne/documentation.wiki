@@ -77,7 +77,7 @@ Run the transfer script, which should be in your study directory (/data/${PIname
 Wait patiently for dicoms to transfer, to be converted to minc and nifti, and for links to be made. Do not close the terminal window until it has completed. Once complete, you will see `1234 1 scan transfer COMPLETE! Please check outputs.`
 
 ## 4. Check for errors
-The `transfer_scans.sh` script has several error checks built in and outputs logs for each step into the created `logs` directory. Warnings are in _yellow_ and errors are in _red_. The following errors may come up during transfer, so pay attention to the terminal.
+The `transfer_scans.sh` script has several error checks built in and outputs logs for each step into the created `logs` directory. Warnings are in _yellow_ and errors are in _red_. The following issues may come up during transfer, so pay attention to the terminal.
 
 ### ERRORS
 ```
