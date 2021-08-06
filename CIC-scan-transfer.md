@@ -206,12 +206,12 @@ For Scan Notes, copy and paste any relevant comments from the paper file.
 Check `ls /data/${PIname}/${studyname}` on the CIC to check which scans were acquired and confirm this is consistent with the paper file. If they are inconsistent, you must figure out whether it is a transfer issue or a mistake on the paper file.
 
 In the QC database, for each acquisition type, enter the selected filename. You can use `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*` to see which scans are available and copy/paste the linked file names (after the arrow). You should have already dealt with multiple scans, but if you haven't, do that first. Here are the appropriate commands for each scan type (replace `1234` and `1` with your subjectID and visitID):
-MPRAGE: `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*`  
-MP2RAGE: `ls -la /data/${PIname}/${studyname}/minc-output/qt1/*1234_1*`  
-T2w: `ls -la /data/${PIname}/${studyname}/minc-output/t2w/*1234_1*`  
-Resting State: `ls -la /data/${PIname}/${studyname}/bids/*1234/*1/func`  
-GRE Field Map: `ls -la /data/${PIname}/${studyname}/bids/*1234/*1/fmap`  
-DWI: `ls -la /data/${PIname}/${studyname}/bids/*1234/*1/dwi`
+* MPRAGE: `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*`
+* MP2RAGE: `ls -la /data/${PIname}/${studyname}/minc-output/qt1/*1234_1*`
+* T2w: `ls -la /data/${PIname}/${studyname}/minc-output/t2w/*1234_1*`
+* Resting State: `ls -la /data/${PIname}/${studyname}/bids/*1234/*1/func`
+* GRE Field Map: `ls -la /data/${PIname}/${studyname}/bids/*1234/*1/fmap`
+* DWI: `ls -la /data/${PIname}/${studyname}/bids/*1234/*1/dwi`
 
 If you receive a "No such file or directory" error, the scan was either not acquired or was not linked properly. If it was acquired, `ls /data/${PIname}/${studyname}/minc-output/1234/Scan1` directory to see what went wrong. If there is a scan there, but not linked, link it now:
 ```
