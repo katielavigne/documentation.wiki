@@ -1,3 +1,14 @@
+# Table of Contents
+[PREAMBLE](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#preamble)
+[TRANSFER SCANS](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#transfer-scans)
+[1. Log in to the CIC](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#1-log-in-to-the-cic)
+[2. Define subjects to transfer](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#2-define-subjects-to-transfer)
+[3. Transfer scans](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#3-transfer-scans)
+[4. Check for errors](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#4-check-for-errors)
+[5. Check for output files](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#5-check-for-output-files)
+[6. Backup output files](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#6-backup-output-files)
+[7. Update QC database](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#7-update-qc-database)
+
 # PREAMBLE
 MRI scans acquired at the Douglas are put onto the CIC server and must be transferred to your storage space, converted from dicom to minc and/or nifti, and quality controlled.
 
@@ -160,7 +171,7 @@ rm /data/${PIname}/${studyname}/bids/sub-1234/ses-1/fmap/*run-2*
 > If you deleted run 1 you have to rename run 2 to run 1: `rename 's/run-2/run-1/' *`
 
 ## 6. Backup output files
-This is an example of backing up your files to Compute Canada's Beluga server. This works if you have a standard Compute Canada account, but if you have a storage space on Niagara, that is preferred as it is where most of the processing will take place. If you don't have a Compute Canada account, you should request one [here] (https://www.computecanada.ca/research-portal/account-management/apply-for-an-account/). You will need to ask your PI for their CCRI to be your sponsor.
+This is an example of backing up your files to Compute Canada's Beluga server. This works if you have a standard Compute Canada account, but if you have a storage space on Niagara, that is preferred as it is where most of the processing will take place. If you don't have a Compute Canada account, you should request one [here](https://www.computecanada.ca/research-portal/account-management/apply-for-an-account/). You will need to ask your PI for their CCRI to be your sponsor.
 
 Copy files to beluga (replace CCgroupname with Compute Canada PI username): 
 ```
