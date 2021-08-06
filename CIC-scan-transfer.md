@@ -1,13 +1,13 @@
 # Table of Contents
-[PREAMBLE](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#preamble)
-[TRANSFER SCANS](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#transfer-scans)
-[1. Log in to the CIC](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#1-log-in-to-the-cic)
-[2. Define subjects to transfer](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#2-define-subjects-to-transfer)
-[3. Transfer scans](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#3-transfer-scans)
-[4. Check for errors](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#4-check-for-errors)
-[5. Check for output files](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#5-check-for-output-files)
-[6. Backup output files](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#6-backup-output-files)
-[7. Update QC database](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#7-update-qc-database)
+[PREAMBLE](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#preamble)  
+[TRANSFER SCANS](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#transfer-scans)  
+[1. Log in to the CIC](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#1-log-in-to-the-cic)  
+[2. Define subjects to transfer](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#2-define-subjects-to-transfer)  
+[3. Transfer scans](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#3-transfer-scans)  
+[4. Check for errors](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#4-check-for-errors)  
+[5. Check for output files](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#5-check-for-output-files)  
+[6. Backup output files](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#6-backup-output-files)  
+[7. Update QC database](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#7-update-qc-database)  
 
 # PREAMBLE
 MRI scans acquired at the Douglas are put onto the CIC server and must be transferred to your storage space, converted from dicom to minc and/or nifti, and quality controlled.
