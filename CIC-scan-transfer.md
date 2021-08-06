@@ -97,7 +97,7 @@ Skipping MINC/NIFTI conversion... 1234 Scan1 directory exists
 ```
 PROBLEM: These two warnings indicate that this subject has already been converted (to either MINC or NIFTI depending on the warning). Conversion to either MINC or NIFTI is skipped to avoid overwriting the files. 
 
-SOLUTION: If you want to reconvert the scans, backup/rename the directory first: e.g. for MINC, `mv /data/${PIname}/${studyname}/raw-minc/1234/Scan1 /data/${PIname}/${studyname}/raw-minc/1234/Scan1_bk`. Once you are satisfied with the new transfer, remove the backup: e.g., `rm -r /data/${PIname}/${studyname}/raw-minc/1234/Scan1_bk`. For NIFTI, simply replace `raw-minc` with `nifti` in the paths.
+SOLUTION: If you want to reconvert the scans, backup/rename the directory first: e.g. for MINC, `mv /data/${PIname}/${studyname}/raw-minc/1234/Scan1 /data/${PIname}/${studyname}/raw-minc/1234/Scan1_bk`. Once you are satisfied with the new conversion, remove the backup: e.g., `rm -r /data/${PIname}/${studyname}/raw-minc/1234/Scan1_bk`. For NIFTI, simply replace `raw-minc` with `nifti` in the paths.
 
 ## 5. Check for output files
 DICOMs are converted to MINCs in the `raw-minc` directory and to NIFTI in the `nifti` directory. These contain all the scan sequences acquired by the scanner. Since we don't need all of them (e.g., localizer) and processing pipelines require certain naming conventions, links are created in the `bids` (for nifti) and `minc-output` (for minc) directories. You must check whether these links were created properly for each subject/timepoint listed in your `IDs_to_transfer.txt`. For the LAM/BREX studies, which have the same acquisition sequences, we would expect to find the following links (assuming `subjectID=1234` and `sessionID=1`):
@@ -162,21 +162,23 @@ rm /data/${PIname}/${studyname}/bids/sub-1234/ses-1/fmap/*run-2*
 ## 6. Backup output files
 This is an example of backing up your files to Compute Canada's Beluga server. This works if you have a standard Compute Canada account, but if you have a storage space on Niagara, that is preferred as it is where most of the processing will take place. If you don't have a Compute Canada account, you should request one [here] (https://www.computecanada.ca/research-portal/account-management/apply-for-an-account/). You will need to ask your PI for their CCRI to be your sponsor.
 
-Copy files to beluga (replace groupname and studyname with lab-specific info): 
+Copy files to beluga (replace CCgroupname with Compute Canada PI username): 
 ```
-rsync -avL /data/groupname/studyname/minc-output/* username@beluga.computecanada.ca:/project/def-groupname/studyname/minc
+CCgroupname="mlepage"
+studyname="LAM"
+rsync -avL /data/${PIname}/${studyname}/minc-output/* username@beluga.computecanada.ca:/project/def-${CCgroupname}/${studyname}/minc
 ```
-
 When finished, exit  the CIC (you will have to exit twice if remote working) and login to beluga: 
 ```
-ssh username@beluga.computecanada.ca
+CCusername="katie"
+ssh ${CCusername}@beluga.computecanada.ca
 ```
-
 Give permission to your group to write/access the scans: 
 ```
-chmod -fR 770 /project/def-groupname/studyname/minc
+groupname="mlepage"
+studyname="LAM"
+chmod -fR 770 /project/def-${groupname}/${studyname}/minc
 ```
-
 When complete, logout (`exit`).
 
 ## 7. Update QC database
