@@ -1,0 +1,147 @@
+# PREAMBLE
+MRI scans acquired at the Douglas are put onto the CIC server and must be transferred to our storage space, converted from dicom to minc and/or nifti, and quality control checked.
+
+After a scan is acquired at the CIC, it remains on the CIC server temporarily for two weeks only. This means **you must transfer a scan less than two weeks after it was done**. It is good practice to transfer the scans once a week at minimum.
+
+In the case that a scan was not downloaded in time, the scans are moved to “cold storage” and can be retrieved by contacting contact@douglasneuroinformatics.ca. There will be a charge for each scan to be retrieved and will only be available for 24 hours on temporary storage, after which it will be returned to cold storage.
+
+**Remember to replace the commands below with your specific paths and subject information.**
+
+# TRANSFER SCANS
+**The following 7 steps must be completed within two weeks of the scan acquisition date (preferably all on the same day) before a transfer is considered complete.**
+
+## 1. Log in to the CIC
+
+Using a [Unix](https://swcarpentry.github.io/shell-novice/) terminal, log in to the CIC server using your CIC username (usually first three letters of lastname + first three letters of first name, e.g., lavkat) and password. For more information on the CIC or if you need a CIC user account, see the [Douglas Neuroinformatics Platform Documentation](https://docs.douglasneuroinformatics.ca/en/latest/).
+
+If using a Douglas/lab computer connected to Douglas Network/IUSMD:
+```
+ssh username@cicws01
+```
+If working remotely:
+```
+ssh -Y -p 8764 username@ps395560.dreamhostps.com
+ssh cicws01
+```
+> For either lab or remote work, if cicws01 doesn’t work or is slow, try any number up to cicws41.
+> As of August 2021, cicws02 to cicws04 are not working, cicws05 or higher recommended.
+
+## 2. Define subjects to transfer
+Once logged in, `cd` to your study directory and check which scans are available for transfer:
+```
+cd /data/lepage/LAM
+ls /home/cic/dicom/transfers
+```
+This directory contains all the MRI scans conducted at the CIC within the past two weeks, with directories named in the pattern: `year_mm_dd_groupID_studyID_subjectID_timepoint_timestamp`. Find the scan(s) for our group/study, e.g., 2021_08_06_lepmar_LAM_1234_1_20210806_123456789. Copy the filename into a text file and add the subject ID and scan number on the same line, making a list of all the directories, subject IDs, and scan IDs you want to transfer, e.g.:
+```
+echo "2021_08_06_lepmar_LAM_1234_1_20210806_123456789 1234 1" > IDs_to_transfer.txt
+```
+To transfer multiple subjects, simply append others to this list:
+```
+echo "2021_08_06_lepmar_LAM_1235_1_20210806_123456789 1235 1" >> IDs_to_transfer.txt
+```
+## 3. Transfer scans
+Run the transfer script, which should be in your study directory:
+```
+./transfer_scans.sh IDs_to_transfer.txt
+```
+Wait patiently for dicoms to transfer, to be converted to minc and nifti, and for links to be made. Do not close the terminal window until it has completed. Once complete, you will see `1234 1 scan transfer COMPLETE! Please check outputs.`
+
+## 4. Check for errors
+The `transfer_scans.sh` script has several error checks built in and outputs logs for each step into the created `transfer_logs` directory. Warnings are in _yellow_ and errors are in _red_. The following errors may come up during transfer, so pay attention to the terminal.
+
+### ERRORS
+```
+ERROR: module load not found. Please login to a cic workstation (e.g., ssh cicws05) and try again.
+```
+PROBLEM: You are not logged into a workstation.
+
+SOLUTION: `ssh cicws05`
+
+```
+ERROR with DICOM transfer: see transfer_logs/1234_Scan1_dicom_transfer.log
+```
+PROBLEM: Something went wrong with rsync and conversion was skipped.
+
+SOLUTION: `cat transfer_logs/1234_Scan1_dicom_transfer.log` to view rsync log and diagnose (e.g., lost connection). **You will need to re-run the transfer for this subject.**
+
+### WARNINGS
+
+```
+Skipping DICOM transfer... 2021_08_06_lepmar_LAM_1234_1_20210806_123456789 not found on /home/cic/dicom/transfers
+```
+PROBLEM: The directory listed in IDs_to_transfer.txt is not found in the CIC DICOM directory.
+
+SOLUTION: `ls /home/cic/dicom/transfers` and `cat IDs_to_transfer.txt` and check for typos. If you simply want to reconvert your files, you can ignore this warning.
+
+```
+Skipping MINC/NIFTI conversion... 1234 Scan1 directory exists
+```
+PROBLEM: These two warnings indicate that this subject has already been converted (to either MINC or NIFTI depending on the warning). Conversion to either MINC or NIFTI is skipped to avoid overwriting the files. 
+
+SOLUTION: If you want to reconvert the scans, backup/rename the directory first: e.g. for MINC, `mv /data/lepage/LAM/raw-minc/1234/Scan1 /data/lepage/LAM/raw-minc/1234/Scan1_bk`. Once you are satisfied with the new transfer, remove the backup: e.g., `rm -r /data/lepage/LAM/raw-minc/1234/Scan1_bk`. For NIFTI, simply replace `raw-minc` with `nifti` in the paths.
+
+## 5. Check for output files
+DICOMs are converted to MINCs in the `raw-minc` directory and to NIFTI in the `nifti` directory. These are all the sequences acquired in the scanner. Since we don't need all of them (e.g., localizer) and processing pipelines require certain naming conventions, links are created in the `bids` (for nifti) and `minc-output` (for minc) directories. You must check whether these links were created properly for each subject/timepoint listed in your `IDs_to_transfer.txt`. For the LAM/BREX studies, which have the same acquisition sequences, we would expect to find the following links:
+
+### MINC-OUTPUT
+```
+T1-weighted/MPRAGE (minc-output/t1w): 1234_1_T1.mnc
+Quantitative T1-weighted/MP2RAGE (minc-output/qt1): 1234_1_T1map.mnc
+T2-weighted (minc-output/t2w): 1234_1_T2.mnc
+```
+### BIDS (all .nii.gz files will have accompanying .jsons with same filename but .json extension)
+Anatomical (bids/anat)
+```
+T1-weighted/MPRAGE: sub-1234_ses-1_run-1_T1w.nii.gz / .json
+Quantitative T1-weighted/MP2RAGE: sub-1234_ses-1_run-1_T1map.nii.gz / .json
+T2-weighted/MPRAGE: sub-1234_ses-1_run-1_T2w.nii.gz / .json
+```
+Functional (bids/func)
+```
+sub-1234_ses-1_run-1_bold.nii.gz / .json
+```
+Field map (bids/fmap)
+```
+sub-1234_ses-1_run-1_magnitude1.nii.gz / .json
+sub-1234_ses-1_run-1_magnitude2.nii.gz / .json
+sub-1234_ses-1_run-1_phasediff.nii.gz / .json
+```
+Diffusion-weighted (bids/dwi)
+```
+sub-1234-ses-1_acq-b0AP_run-1_dwi.nii.gz / .json
+sub-1234_ses-1_acq-b0AP_run-1_dwi.nii.gz / .json
+sub-1234_ses-1_acq-b1000AP_run-1_dwi.nii.gz / .json / .bval / .bvec
+sub-1234_ses-1_acq-b1000PA_run-1_dwi.nii.gz / .json / .bval / .bvec
+sub-1234_ses-1_acq-b2000AP_run-1_dwi.nii.gz / .json / .bval / .bvec
+sub-1234_ses-1_acq-b2000PA_run-1_dwi.nii.gz / .json / .bval / .bvec
+```
+
+> If there are multiple runs (e.g., run-2), you need to check which is the correct one to take. This could involve checking the scan notes and visually inspecting the images to see which is better quality or less motion. For fmap, which will have two sets of files if the optional high risk scan sequence was done (LAM study only), use `ls -la` to see which files they are linking to and choose the acquisition numbers (e.g., 6/7) that are just before the linked resting state scan (e.g., 8). In some cases, they may not be the acquisition numbers just before but they should be very close (only a few off). Delete the files that should not be included (these are just links so you won't delete actual data):
+```
+cd /data/lepage/LAM/data/output/bids/sub-8046/ses-4/fmap
+rm *run-2*
+```
+> If you deleted run 1 you have to rename run 2 to run 1: `rename 's/run-2/run-1/' *`
+
+## 6. Backup output files
+This is an example of backing up your files to Compute Canada's Beluga server. This works if you have a standard Compute Canada account, but if you have a storage space on Niagara, that is preferred as it is where most of the processing will take place. If you don't have a Compute Canada account, you should request one [here] (https://www.computecanada.ca/research-portal/account-management/apply-for-an-account/). You will need to ask your PI for their CCRI to be your sponsor.
+
+Copy files to beluga (replace groupname and studyname with lab-specific info): 
+```
+rsync -avL /data/groupname/studyname/minc-output/* username@beluga.computecanada.ca:/project/def-groupname/studyname/minc
+```
+
+When finished, exit  the CIC (you will have to exit twice if remote working) and login to beluga: 
+```
+ssh username@beluga.computecanada.ca
+```
+
+Give permission to your group to write/access the scans: 
+```
+chmod -fR 770 /project/def-groupname/studyname/minc
+```
+
+When complete, logout (`exit`).
+
+## 7. Update QC database
