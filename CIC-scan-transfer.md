@@ -48,11 +48,11 @@ Once logged in, `cd` to your study directory and check which scans are available
 cd /data/${PIname}/${studyname}
 ls /home/cic/dicom/transfers
 ```
-This directory contains all the MRI scans conducted at the CIC within the past two weeks, with directories named in the pattern: `year_mm_dd_groupID_studyID_subjectID_timepoint_timestamp`. Find the scan(s) for your group/study, e.g., 2021_08_06_lepmar_LAM_1234_1_20210806_123456789. Copy the filename into a text file and add the subject ID and scan number on the same line, making a list of all the directories, subject IDs, and scan IDs you want to transfer, e.g. (replace the text in quotes with your subject information):
+This directory contains all the MRI scans conducted at the CIC within the past two weeks, with directories named in the pattern: `year_mm_dd_groupID_studyID_subjectID_timepoint_timestamp`. Find the scan(s) for your group/study, e.g., 2021_08_06_lepmar_LAM_1234_1_20210806_123456789. Copy the filename into a text file and add the subject ID and scan number on the same line, making a list of all the directories, subject IDs, and scan IDs you want to transfer, e.g. (**replace the text in quotes with your subject information**):
 ```
 echo "2021_08_06_lepmar_LAM_1234_1_20210806_123456789 1234 1" > /data/${PIname}/${studyname}/IDs_to_transfer.txt
 ```
-To transfer multiple subjects, simply append others to this list (replace the text in quotes with your subject information):
+To transfer multiple subjects, simply append others to this list (**replace the text in quotes with your subject information**):
 ```
 echo "2021_08_06_lepmar_LAM_1235_1_20210806_123456789 1235 1" >> /data/${PIname}/${studyname}/IDs_to_transfer.txt
 ```
