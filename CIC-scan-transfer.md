@@ -54,9 +54,8 @@ This will make all newly created directories/files readable and writable by your
 PIname="lepage"
 studyname="LAM"
 ```
-Once logged in, `cd` to your study directory and check which scans are available for transfer:
+Once logged in, check which scans are available for transfer:
 ```
-cd /data/${PIname}/${studyname}
 ls /home/cic/dicom/transfers
 ```
 This directory contains all the MRI scans conducted at the CIC within the past two weeks, with directories named in the pattern: `year_mm_dd_groupID_studyID_subjectID_timepoint_timestamp`. Find the scan(s) for your group/study, e.g., 2021_08_06_lepmar_LAM_1234_1_20210806_123456789. Copy the filename into a text file and add the subject ID and scan number on the same line, making a list of all the directories, subject IDs, and scan IDs you want to transfer, e.g. (**replace the text in quotes with your subject information**):
@@ -72,8 +71,9 @@ Check that the directory, subject ID, and session ID are properly listed with `c
 > The next time you want to transfer scans, the first command will simply overwrite the previous file so you won't try to re-transfer old scans.
 
 ## 3. Transfer scans
-Run the transfer script, which should be in your study directory (/data/${PIname}/${studyname}):
+`cd` to your study directory and run the transfer script, which should be in your study directory (/data/${PIname}/${studyname}):
 ```
+cd /data/${PIname}/${studyname}
 ./transfer_scans.sh IDs_to_transfer.txt
 ```
 Wait patiently for dicoms to transfer, to be converted to minc and nifti, and for links to be made. Do not close the terminal window until it has completed. Once complete, you will see `1234 1 scan transfer COMPLETE! Please check outputs.`
