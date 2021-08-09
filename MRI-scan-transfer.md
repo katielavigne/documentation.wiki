@@ -1,18 +1,18 @@
 # Table of Contents
-[PREAMBLE](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#preamble)  
-[TRANSFER SCANS](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#transfer-scans)  
-[1. Log in to the CIC](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#1-log-in-to-the-cic)  
-[2. Define subjects to transfer](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#2-define-subjects-to-transfer)  
-[3. Transfer scans](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#3-transfer-scans)  
-[4. Check for errors](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#4-check-for-errors)  
-[5. Check for output files](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#5-check-for-output-files)  
-[6. Backup output files](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#6-backup-output-files)  
-[7. Update QC database](https://github.com/katielavigne/documentation/wiki/CIC-scan-transfer#7-update-qc-database)  
+[PREAMBLE](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#preamble)  
+[TRANSFER SCANS](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#transfer-scans)  
+[1. Log in to the CIC](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#1-log-in-to-the-cic)  
+[2. Define subjects to transfer](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#2-define-subjects-to-transfer)  
+[3. Transfer scans](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#3-transfer-scans)  
+[4. Check for errors](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#4-check-for-errors)  
+[5. Check for output files](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#5-check-for-output-files)  
+[6. Backup output files](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#6-backup-output-files)  
+[7. Update QC database](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#7-update-qc-database)  
 
 # PREAMBLE
-MRI scans acquired at the Douglas are put onto the CIC server and must be transferred to your storage space, converted from dicom to minc and/or nifti, and quality controlled.
+MRI scans acquired at the Douglas are put onto the Douglas Neuroinformatics Platform (DNP) server and must be transferred to your storage space, converted from dicom to minc and/or nifti, and quality controlled.
 
-After a scan is acquired at the CIC, it remains on the CIC server temporarily for **two weeks only**. This means **you must transfer a scan less than two weeks after it was done**. It is good practice to transfer the scans once a week at minimum.
+After a scan is acquired at the DNP, it remains on the DNP server temporarily for **two weeks only**. This means **you must transfer a scan less than two weeks after it was done**. It is good practice to transfer the scans once a week at minimum.
 
 In the case that a scan was not downloaded in time, the scans are moved to “cold storage” and can be retrieved by contacting contact@douglasneuroinformatics.ca. There will be a charge for each scan to be retrieved and will only be available for 24 hours on temporary storage, after which it will be returned to cold storage.
 
@@ -21,7 +21,7 @@ In the case that a scan was not downloaded in time, the scans are moved to “co
 
 ## 1. Log in to the CIC
 
-Using a [Unix](https://swcarpentry.github.io/shell-novice/) terminal, log in to the CIC server using your CIC username (usually first three letters of lastname + first three letters of first name, e.g., lavkat) and password. For more information on the CIC or if you need a CIC user account, see the [Douglas Neuroinformatics Platform Documentation](https://docs.douglasneuroinformatics.ca/en/latest/).
+Using a [Unix](https://swcarpentry.github.io/shell-novice/) terminal, log in to the DNP using your username (usually first three letters of lastname + first three letters of first name, e.g., lavkat) and password. For more information or if you need a user account, see the [Douglas Neuroinformatics Platform Documentation](https://docs.douglasneuroinformatics.ca/en/latest/).
 
 > For simple copy pasting of the commands in this documentation, define ${username} with your specific information:
 ```
@@ -58,7 +58,7 @@ Once logged in, check which scans are available for transfer:
 ```
 ls /home/cic/dicom/transfers
 ```
-This directory contains all the MRI scans conducted at the CIC within the past two weeks, with directories named in the pattern: `year_mm_dd_groupID_studyID_subjectID_timepoint_timestamp`. Find the scan(s) for your group/study, e.g., 2021_08_06_lepmar_LAM_1234_1_20210806_123456789. Copy the filename into a text file and add the subject ID and scan number on the same line, making a list of all the directories, subject IDs, and scan IDs you want to transfer, e.g. (**replace the text in quotes with your subject information**):
+This directory contains all the MRI scans conducted at the Cerebral Imaging Centre (CIC) within the past two weeks, with directories named in the pattern: `year_mm_dd_groupID_studyID_subjectID_timepoint_timestamp`. Find the scan(s) for your group/study, e.g., 2021_08_06_lepmar_LAM_1234_1_20210806_123456789. Copy the filename into a text file and add the subject ID and scan number on the same line, making a list of all the directories, subject IDs, and scan IDs you want to transfer, e.g. (**replace the text in quotes with your subject information**):
 ```
 echo "2021_08_06_lepmar_LAM_1234_1_20210806_123456789 1234 1" > /data/${PIname}/${studyname}/IDs_to_transfer.txt
 ```
