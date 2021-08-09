@@ -16,6 +16,8 @@ After a scan is acquired at the DNP, it remains on the DNP server temporarily fo
 
 In the case that a scan was not downloaded in time, the scans are moved to “cold storage” and can be retrieved by contacting contact@douglasneuroinformatics.ca. There will be a charge for each scan to be retrieved and will only be available for 24 hours on temporary storage, after which it will be returned to cold storage.
 
+**PRE-REQUISITES:** Copy the [MRI_scan_transfer](https://github.com/katielavigne/MRI_scan_transfer) code onto the DNP and modify it for your study as described in the link.
+
 # TRANSFER SCANS
 **The following steps must be completed within two weeks of the scan acquisition date (preferably all on the same day) before a transfer is considered complete.**
 
