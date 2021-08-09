@@ -30,15 +30,15 @@ username="lavkat"
 
 If using a Douglas/lab computer connected to Douglas Network/IUSMD:
 ```
-ssh ${username}@cicws01
+ssh ${username}@cicws05
 ```
 If working remotely:
 ```
 ssh -Y -p 8764 ${username}@ps395560.dreamhostps.com
-ssh cicws01
+ssh cicws05
 ```
 > For either lab or remote work, if cicws01 doesn’t work or is slow, try any number up to cicws41.
-> As of August 2021, cicws02 to cicws04 are not working, cicws05 or higher recommended.
+> As of August 2021, cicws01 to cicws04 are not working, cicws05 or higher recommended.
 
 ### PERMISSIONS
 If multiple people will be transferring scans, all should have read and write access to the relevant directories and files. By default, write permission is only given to the owner of the files (whoever created them). To change default permissions so that the entire lab group has read/write permission, do the following **each time you open a terminal on the CIC**:
