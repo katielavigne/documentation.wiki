@@ -67,7 +67,7 @@ To transfer multiple subjects, simply append others to this list (**replace the 
 ```
 echo "2021_08_06_lepmar_LAM_1235_1_20210806_123456789 1235 1" >> /data/${PIname}/${studyname}/IDs_to_transfer.txt
 ```
-Check that the directory, subject ID, and session ID are properly listed with `cat data/${PIname}/${studyname}/IDs_to_transfer.txt`. 
+Check that the directory, subject ID, and session ID are properly listed with `cat /data/${PIname}/${studyname}/IDs_to_transfer.txt`. 
 
 > The next time you want to transfer scans, the first command will simply overwrite the previous file so you won't try to re-transfer old scans.
 
