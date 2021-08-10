@@ -10,45 +10,48 @@
 [7. Update QC database](https://github.com/katielavigne/documentation/wiki/MRI-scan-transfer#7-update-qc-database)  
 
 # PREAMBLE
-MRI scans acquired at the Douglas are put onto the Douglas Neuroinformatics Platform (DNP) server and must be transferred to your storage space, converted from dicom to minc and/or nifti, and quality controlled.
+MRI scans acquired at the Douglas are put onto the Douglas Neuroinformatics Platform (DNP) and must be transferred to your lab storage space, converted from dicom to minc and/or nifti, and quality controlled.
 
-After a scan is acquired at the DNP, it remains on the DNP server temporarily for **two weeks only**. This means **you must transfer a scan less than two weeks after it was done**. It is good practice to transfer the scans once a week at minimum.
+After a scan is acquired at the DNP, it remains on the DNP server temporarily for **two weeks only**. This means **you must transfer a scan to your group storage space less than two weeks after it was done**. It is good practice to transfer the scans once a week at minimum.
 
-In the case that a scan was not downloaded in time, the scans are moved to “cold storage” and can be retrieved by contacting contact@douglasneuroinformatics.ca. There will be a charge for each scan to be retrieved and will only be available for 24 hours on temporary storage, after which it will be returned to cold storage.
+In the case that a scan was not transferred in time, the scans are moved to “cold storage” and can be retrieved by contacting contact@douglasneuroinformatics.ca. There will be a charge to retrieve each scan and it will only be available on temporary storage for 24 hours, after which it will be returned to cold storage.
 
-**PRE-REQUISITES:** Copy the [MRI_scan_transfer](https://github.com/katielavigne/MRI_scan_transfer) code onto the DNP and modify it for your study as described in the link.
+**ONE TIME ONLY SETUP:** Copy the [MRI_scan_transfer](https://github.com/katielavigne/MRI_scan_transfer) code onto the DNP and modify it for your study as described in the repository README.
 
 # TRANSFER SCANS
 **The following steps must be completed within two weeks of the scan acquisition date (preferably all on the same day) before a transfer is considered complete.**
 
-## 1. Log in to the CIC
+## 1. Log in to the DNP
 
 Using a [Unix](https://swcarpentry.github.io/shell-novice/) terminal, log in to the DNP using your username (usually first three letters of lastname + first three letters of first name, e.g., lavkat) and password. For more information or if you need a user account, see the [Douglas Neuroinformatics Platform Documentation](https://docs.douglasneuroinformatics.ca/en/latest/).
 
 > For simple copy pasting of the commands in this documentation, define ${username} with your specific information:
-```
-username="lavkat"
-```
+> ```
+> username="lavkat"
+> ```
 
 If using a Douglas/lab computer connected to Douglas Network/IUSMD:
 ```
 ssh ${username}@cicws05
 ```
-If working remotely:
-```
-ssh -Y -p 8764 ${username}@ps395560.dreamhostps.com
-ssh cicws05
-```
-> For either lab or remote work, if cicws01 doesn’t work or is slow, try any number up to cicws41.
-> As of August 2021, cicws01 to cicws04 are not working, cicws05 or higher recommended.
+> If working remotely:
+> ```
+> ssh -Y -p 8764 ${username}@ps395560.dreamhostps.com
+> ```
+> Then login to a workstation:
+> ```
+> ssh cicws05
+> ```
+
+If you receive a `could not resolve hostname` error, try any number up to cicws41. As of August 2021, cicws02 to cicws04 are not working, cicws05 or higher recommended.
 
 ### PERMISSIONS
-If multiple people will be transferring scans, all should have read and write access to the relevant directories and files. By default, write permission is only given to the owner of the files (whoever created them). To change default permissions so that the entire lab group has read/write permission, do the following **each time you open a terminal on the CIC**:
+If multiple people will be transferring scans, all should have read and write access to the relevant directories and files. By default, write permission is only given to the owner of the files (whoever created them). To change default permissions so that the entire lab group has read/write permission, do the following **each time you login**:
 
 ```
 umask u=rwx,g=rwx,o=
 ```
-This will make all newly created directories/files readable and writable by your group. To modify previously created files with these permissions, use `chmod 770 filename` for files and `chmod -R 770 dirname` for directories, replacing `filename` and `dirname` with the appropriate path.
+This will make all newly created directories/files readable and writable by your group. To modify previously created files with these permissions, use `chmod 770 filename` for files and `chmod -R 770 dirname` for directories, replacing `filename` and `dirname` with the desired absolute path.
 
 ## 2. Define subjects to transfer
 > For simple copy pasting of the commands in this documentation, define ${PIname} and ${studyname} with your specific information:
@@ -60,7 +63,7 @@ Once logged in, check which scans are available for transfer:
 ```
 ls /home/cic/dicom/transfers
 ```
-This directory contains all the MRI scans conducted at the Cerebral Imaging Centre (CIC) within the past two weeks, with directories named in the pattern: `year_mm_dd_groupID_studyID_subjectID_timepoint_timestamp`. Find the scan(s) for your group/study, e.g., 2021_08_06_lepmar_LAM_1234_1_20210806_123456789. Copy the filename into a text file and add the subject ID and scan number on the same line, making a list of all the directories, subject IDs, and scan IDs you want to transfer, e.g. (**replace the text in quotes with your subject information**):
+This directory contains all the MRI scans acquired at the Cerebral Imaging Centre (CIC) within the past two weeks, with directories named in the following pattern: `year_mm_dd_groupID_studyID_subjectID_timepoint_timestamp`. Find the scan(s) for your group/study, e.g., 2021_08_06_lepmar_LAM_1234_1_20210806_123456789. Copy the filename into a text file and add the subject ID and scan number on the same line, making a list of all the directories, subject IDs, and scan IDs you want to transfer, e.g. (**replace the text in quotes with your subject information**):
 ```
 echo "2021_08_06_lepmar_LAM_1234_1_20210806_123456789 1234 1" > /data/${PIname}/${studyname}/IDs_to_transfer.txt
 ```
@@ -70,10 +73,10 @@ echo "2021_08_06_lepmar_LAM_1235_1_20210806_123456789 1235 1" >> /data/${PIname}
 ```
 Check that the directory, subject ID, and session ID are properly listed with `cat /data/${PIname}/${studyname}/IDs_to_transfer.txt`. 
 
-> The next time you want to transfer scans, the first command will simply overwrite the previous file so you won't try to re-transfer old scans.
+> The next time you want to transfer scans, the first command will simply overwrite the previous file so you don't need to worry about re-transferring old scans.
 
 ## 3. Transfer scans
-`cd` to your study directory and run the transfer script, which should be in your study directory (/data/${PIname}/${studyname}):
+`cd` to your study directory and run the transfer script, which should already be modified for your study based on **ONE TIME ONLY SETUP** above:
 ```
 cd /data/${PIname}/${studyname}
 ./transfer_scans.sh IDs_to_transfer.txt
@@ -178,13 +181,14 @@ rm /data/${PIname}/${studyname}/bids/sub-1234/ses-1/fmap/*run-2*
 ## 6. Backup output files
 This is an example of backing up your files to Compute Canada's Beluga server. This works if you have a standard Compute Canada account, but if you have a storage space on Niagara, that is preferred as it is where most of the processing will take place. If you don't have a Compute Canada account, you should request one [here](https://www.computecanada.ca/research-portal/account-management/apply-for-an-account/). You will need to ask your PI for their CCRI to be your sponsor.
 
-Copy files to beluga (replace CCgroupname with Compute Canada PI username): 
+Copy files to beluga (replace CCgroupname with Compute Canada PI username, CCusername with your Compute Canada username, and studyname with your study directory that you've already created on beluga): 
 ```
 CCgroupname="mlepage"
+CCusername="katie"
 studyname="LAM"
-rsync -avL /data/${PIname}/${studyname}/minc-output/* username@beluga.computecanada.ca:/project/def-${CCgroupname}/${studyname}/minc
+rsync -avL /data/${PIname}/${studyname}/minc-output/* ${CCusername}@beluga.computecanada.ca:/project/def-${CCgroupname}/${studyname}/minc
 ```
-When finished, exit  the CIC (you will have to exit twice if remote working) and login to beluga: 
+When finished, `exit` (you will have to `exit` twice if remote working) and login to beluga replacing with your CCusername: 
 ```
 CCusername="katie"
 ssh ${CCusername}@beluga.computecanada.ca
@@ -202,15 +206,15 @@ See this [QC database example](https://docs.google.com/spreadsheets/d/1fN5c0LxHh
 
 You must update all sheets of the QC database for each subject you transfer and cross-reference some sections with the paper/assessment files. Add a row for that subject/timepoint in the appropriate place **in each sheet**.
 
-For the Scan Info Sheet, fill out the "Full ID", "Subject ID", and "Timepoint" cells.
+For the Scan Info Sheet, fill out the "Full ID", "Subject ID", "Timepoint", and "Group" columns.
 
-For Scan Date (yyyymmdd), check the paper files and cross-reference with a scan (`module load minc-toolkit; mincheader filename | grep study:start_date`) to get the date of acquisition for that subject. You can choose any scan type unless you know they were not acquired on the same date. If there are two scan visits, put the earlier date in and make a note in the scan notes section.
+For Scan Date (yyyymmdd), check the paper files and cross-reference with a scan (on the DNP, `module load minc-toolkit; mincheader filename | grep study:start_date`) to get the date of acquisition for that subject. You can choose any scan type unless you know they were not acquired on the same date. If there are two scan visits, put the earlier date in and make a note in the scan notes section.
 
 For Scan Notes, copy and paste any relevant comments from the paper file.
 
-Check `ls /data/${PIname}/${studyname}` on the CIC to check which scans were acquired and confirm this is consistent with the paper file. If they are inconsistent, you must figure out whether it is a transfer issue or a mistake on the paper file and fix it.
+`ls /data/${PIname}/${studyname}` on the DNP to check which scans were acquired and confirm this is consistent with the paper file. If they are inconsistent, you must figure out whether it is a transfer issue or a mistake on the paper file and fix it.
 
-In the QC database, for each acquisition type, enter the selected filename for that acquisition. You can use `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*` to see which scans are available and copy/paste the linked file name (after the arrow) excluding the extension. **For minc files, you should exclude the number after the final underscore as well (e.g., _1.mnc) as this is the file number and you only want to copy/paste up to the acquisition number.** You should have already dealt with multiple scans, but if you haven't, do that first. Here are the appropriate commands for each scan type (replace `1234` and `1` with your subjectID and visitID):
+In the QC database, for each acquisition type, enter the selected filename for that acquisition. You can use `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*` to see which scans are available and copy/paste the linked file name (after the arrow) excluding the extension. **For minc files, if there are two sets of numbers at the end of the filename (e.g., 1234_1_mprage_9_25.mnc), exclude the last number (25) as this is the file number and you only want to copy/paste up to the acquisition number so it is consistent between minc and nifti filetypes.** You should have already dealt with multiple scans, but if you haven't, do that first. Here are the appropriate commands for each scan type (replace `1234` and `1` with your subjectID and visitID):
 * MPRAGE: `ls -la /data/${PIname}/${studyname}/minc-output/t1w/*1234_1*`
 * MP2RAGE: `ls -la /data/${PIname}/${studyname}/minc-output/qt1/*1234_1*`
 * T2w: `ls -la /data/${PIname}/${studyname}/minc-output/t2w/*1234_1*`
