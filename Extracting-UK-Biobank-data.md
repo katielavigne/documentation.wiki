@@ -27,4 +27,4 @@ get -r *
 The files will download to your local machine and then you can `exit`. 
 
 # Acquiring UKBB behavioural data
-To acquire the behavioural data for UKBB, [you can use the LORIS Data Query Tool](https://github.com/neurohub/neurohub_documentation/wiki/2.6.Using-the-LORIS-Data-Query-Tool-(DQT)) and export it to NeuroHub.
+To acquire the behavioural data for UKBB, you can use the [LORIS Data Query Tool](https://github.com/neurohub/neurohub_documentation/wiki/2.6.Using-the-LORIS-Data-Query-Tool-(DQT)) and export it to NeuroHub.
