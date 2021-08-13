@@ -1,1 +1,0 @@
-# How to QC UK Biobank Data on Neurohub
