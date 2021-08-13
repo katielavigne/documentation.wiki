@@ -1,10 +1,10 @@
-# Extracting UK Biobank data via NeuroHub and CBRAIN
+# Extracting UKBB via NeuroHub and CBRAIN
 
 ## Overview
-The [UK Biobank](https://www.ukbiobank.ac.uk/learn-more-about-uk-biobank) data is accessible to McGill students and faculty through NeuroHub. Instructions for gaining access are [here](https://github.com/neurohub/neurohub_documentation/wiki/1.2.UKBiobank-Access-Request). NeuroHub has raw neuroimaging data as well as CIVET preprocessed data for structural MRI for 39,000+ participants. This will be updated for other modalities in the future and progress can be followed [here](https://github.com/neurohub/neurohub_documentation/wiki/5.1.Available-Data). Finally, more information on the full data acquired as part of the UK Biobank can be found in the [UK Biobank showcase](https://biobank.ndph.ox.ac.uk/showcase/).
+The [UKBB](https://www.ukbiobank.ac.uk/learn-more-about-uk-biobank) data is accessible to McGill students and faculty through NeuroHub. Instructions for gaining access are [here](https://github.com/neurohub/neurohub_documentation/wiki/1.2.UKBiobank-Access-Request). NeuroHub has raw neuroimaging data as well as CIVET preprocessed data for structural MRI for 39,000+ participants. This will be updated for other modalities in the future and progress can be followed [here](https://github.com/neurohub/neurohub_documentation/wiki/5.1.Available-Data). Finally, more information on the full data acquired as part of the UKBB can be found in the [UK Biobank showcase](https://biobank.ndph.ox.ac.uk/showcase/).
 
 ## Extracting CIVET outputs
-Once you gain access to the UK Biobank data, you will want to extract the MRI data you are interested in rather than downloading the entire dataset, which is ~50 TB. To do this, you can use the SimpleFileExtractor tool in CBRAIN.
+Once you gain access to the UKBB data, you will want to extract the MRI data you are interested in rather than downloading the entire dataset, which is ~50 TB. To do this, you can use the SimpleFileExtractor tool in CBRAIN.
 
 ### Launching the SimpleFileExtractor for all subjects
 On the (NeuroHub portal](https://portal.neurohub.ca/neurohub), click on the CB in the upper left corner for CBRAIN and then click on Projects in the top ribbon. You should see the NeuroHub-UKBB-Access project once you've gained approval through the steps described in the link above. Inside the project you will find all the files associated with the UK Biobank, including raw data (mincs, niftis) and processed data (CIVET outputs). Use the File Type filter to select only the files you want (e.g., Civet Output). Then click on the box to the left of Filename to select all files on that page. You should see "25 files currently selected" just above. To select all files matching the File Type filter, click "select all" and it will update to 39204 files currently selected. Then you can launch the SimpleFileExtractor Tool, by clicking Launch -> SimpleFileExtractor -> Select  Server & Version (e.g., Beluga Standard - or whatever is fastest). More information on launching is available in the (CBRAIN Getting Started Guide](https://portal.cbrain.mcgill.ca/doc/manual/CBRAINGettingStartedGuideFeb15.pdf) page 12, including ways to filter more specifically.
@@ -26,5 +26,5 @@ get -r *
 ```
 The files will download to your local machine and then you can `exit`. 
 
-# Acquiring behavioural data from Compute Canada
+# Acquiring UKBB behavioural data
 To acquire the behavioural data for UKBB, [you can use the LORIS Data Query Tool](https://github.com/neurohub/neurohub_documentation/wiki/2.6.Using-the-LORIS-Data-Query-Tool-(DQT)) and export it to NeuroHub.
