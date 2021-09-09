@@ -75,6 +75,21 @@ Check that the directory, subject ID, and session ID are properly listed with `c
 
 > The next time you want to transfer scans, the first command will simply overwrite the previous file so you don't need to worry about re-transferring old scans.
 
+### RENAMING DICOMS
+
+Issues may occur where the MRI technician or research staff provide the incorrect participant ID to be entered as the “Patient Name” when acquiring data at the scanner. Although we take as many steps as possible to ensure this doesn’t happen, in the case that it does, the DICOMS need to be modified first, and then you can proceed with converting the dicoms to mincs.
+
+Manually create the appropriate dicom directory and then copy the contents of the CIC dicom folder (e.g., 2021_08_06_lepmar_LAM_1235_1_20210806_123456789) to that directory:
+```
+mkdir /data/${PIname}/${studyname}/dicom/1234/Scan1
+cp /home/cic/dicom/transfers/2021_08_06_lepmar_LAM_1235_1_20210806_123456789/* /data/${PIname}/${studyname}/1234/Scan1/
+```
+Once copied, run the renamedicoms.sh script: `./renamedicoms.sh {directory} {correct subject ID} {correct timepoint}`
+```
+./renamedicoms.sh /data/${PIname}/${studyname}/1234/Scan1 1234 1
+```
+While you wait, add a note to the LAM QC database stating the original (wrong) subject ID/timepoint and what you changed it to (if we ever have to get the scans again from CIC storage, those will not be renamed!). You can proceed as normal to convert the scans except you should use a placeholder (e.g., test) instead of the actual dicom folder name in the step below.
+
 ## 3. Transfer scans
 `cd` to your study directory and run the transfer script, which should already be modified for your study based on **ONE TIME ONLY SETUP** above:
 ```
