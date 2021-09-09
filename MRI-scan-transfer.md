@@ -88,7 +88,7 @@ Once copied, run the renamedicoms.sh script: `./renamedicoms.sh {directory} {cor
 ```
 ./renamedicoms.sh /data/${PIname}/${studyname}/1234/Scan1 1234 1
 ```
-While you wait, add a note to the LAM QC database stating the original (wrong) subject ID/timepoint and what you changed it to (if we ever have to get the scans again from CIC storage, those will not be renamed!). You can proceed as normal to convert the scans except you should use a placeholder (e.g., test) instead of the actual dicom folder name in the step below.
+While you wait, add a note to the LAM QC database stating the original (wrong) subject ID/timepoint and what you changed it to (if we ever have to get the scans again from CIC storage, those will not be renamed!). You can proceed as normal to convert the scans except you should use a placeholder (e.g., test) instead of the actual dicom directory when defining IDs_to_transfer.txt for that subject above.
 
 ## 3. Transfer scans
 `cd` to your study directory and run the transfer script, which should already be modified for your study based on **ONE TIME ONLY SETUP** above:
