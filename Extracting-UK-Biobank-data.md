@@ -11,8 +11,8 @@ On the (NeuroHub portal](https://portal.neurohub.ca/neurohub), click on the CB i
 
 Once you have launched the tool, you will see a new page under the Tasks tab with several options. This is where you define the parameters of which files to extract. Under Task Control -> Save results to: you can choose SFTP-1 and you can add a description, e.g., "Extract cortical thickness CIVET outputs". You can save or load preset options under Preset Management. Under Task Parameters, define which files you want to extract. More details are provided in the Help link. To extract CIVET outputs, you will need to know the filename patterns, which are described in the [CIVET Documentation](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Table-of-Contents) in the section (Outputs of CIVET](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Outputs-of-CIVET). To explore the files of a single subject, you can click on one of the CIVET outputs in the CBRAIN Files tab and view the directories and files under Content. Viewing these along with the CIVET documentation will give you a feel for the data. We can see that the UKBB CIVET outputs include thickness for 0mm, 5mm, 10mm, 20mm, 30mm, and 40mm smoothing under the thickness directory, e.g., `thickness/ukbb_1000011_ses2_native_rms_rsl_tlaplace_0mm_left.txt`. To extract all the 0mm files, your SimpleFileExtractor patterns would be as follows: 
 ```
-thickness/*rms_rsl_tlaplace_0mm_left.txt
-thickness/*rms_rsl_tlaplace_0mm_right.txt
+*/thickness/*rms_rsl_tlaplace_0mm_left.txt
+*/thickness/*rms_rsl_tlaplace_0mm_right.txt
 ```
 These are more specific than those described in the help to avoid extracting unnecessary files (e.g., asym, asym_hemi). You want the "rms_rsl" as these are resampled to MNI 152 space as described in the (Outputs of CIVET](http://www.bic.mni.mcgill.ca/ServicesSoftware/CIVET-2-1-0-Outputs-of-CIVET).
 
