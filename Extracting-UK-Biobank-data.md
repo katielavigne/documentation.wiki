@@ -21,7 +21,7 @@ Add an output name to define your files, e.g., CIVET_0mm. Click Start SimpleFile
 Open a terminal on your local machine and cd to the directory where you'd like to download your files:
 ```
 cd /path/to/local/directory
-sftp -o port=75000 username@ace-cbrain-1.cbrain.mcgill.ca
+sftp -o port=7500 username@ace-cbrain-1.cbrain.mcgill.ca
 get -r *
 ```
 The files will download to your local machine and then you can `exit`. 
