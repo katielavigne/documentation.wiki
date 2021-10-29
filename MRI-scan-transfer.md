@@ -201,7 +201,7 @@ Copy files to beluga (replace CCgroupname with Compute Canada PI username, CCuse
 CCgroupname="mlepage"
 CCusername="katie"
 studyname="LAM"
-rsync -avL /data/${PIname}/${studyname}/minc-output/* ${CCusername}@beluga.computecanada.ca:/project/def-${CCgroupname}/${studyname}/minc
+rsync -rvL /data/${PIname}/${studyname}/minc-output/* ${CCusername}@beluga.computecanada.ca:/project/def-${CCgroupname}/${studyname}/minc
 ```
 When finished, `exit` (you will have to `exit` twice if remote working) and login to beluga replacing with your CCusername: 
 ```
