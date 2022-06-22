@@ -5,12 +5,19 @@ N3 intensity normalization: Normalize the T1w input scan prior to N3 corrections
 ***This means that data processed with older versions of CIVET should NOT be combined/compared with data processed with newer versions of CIVET***
 
 1. Via CBRAIN/NeuroHub
+
   a. Register for CBRAIN/NeuroHub account
+
   b Copy files to CBRAIN Data Provider
+
   c. Create Project
+
   d. Copy/Register files
+
   e. Select Files & Launch CIVET
+
 2. Via Digital Research Alliance of Canada
+
   a. Login to Niagara
 
   
