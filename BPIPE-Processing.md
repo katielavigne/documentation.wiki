@@ -4,7 +4,7 @@
 1. [Setting up BPIPE](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#setting-up-bpipe)
 1. [(Optional) Modifying the standard pipeline](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#optional-modifying-the-standard-pipeline)
 1. [Using a batch script](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#using-a-batch-script)
-1. [Calculating Total Brain & Intracranial Volumes](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#calculating-total-brain-and-intracranial-volumes)
+1. [Calculating total brain & intracranial volumes](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#calculating-total-brain-and-intracranial-volumes)
 1. [Quality control](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#quality-control)
 1. [T2-weighted processing](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#t2-weighted-processing)
 
