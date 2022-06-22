@@ -2,8 +2,7 @@ Several different morphometrics can be extracted from T1-weighted MRI data, incl
 
 ### [BPIPE PROCESSING](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing)
 
-### CIVET 
-(coming soon)
+### [CIVET](https://github.com/katielavigne/documentation/wiki/CIVET-Processing)
 
 ### MAGeT 
 (coming soon)
