@@ -6,7 +6,7 @@ In order to use Niagara you must:
 1.  [Follow the CobraLab instructions](https://github.com/CoBrALab/documentation/wiki/Getting-Started-on-Niagara) to (i) login to Niagara, (ii) set up the CobraLab software modules, and (iii) upload your data to your scratch directory
 
 # Organizing your files
-Your files should be in a single folder (for each scan type) with filenames in the following convention: prefix_subjectID_scantype.mnc (e.g., LAM_7001_1_T1.mnc).
+Your files should be in a single folder (for each scan type) with filenames in the following convention: `prefix_subjectID_scantype.mnc (e.g., LAM_7001_1_T1.mnc)`
 
 # Setting up the BPIPE Pipeline
 Clone the bpipe library:
