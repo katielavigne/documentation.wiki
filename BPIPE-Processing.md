@@ -1,12 +1,12 @@
 # Table of Contents
 1. [Preamble](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#preamble)
-1. [Organizing your Files](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#organizing-your-files)
-1. [Setting up the BPIPE Pipeline](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#setting-up-the-bpipe-pipeline)
+1. [Organizing your files](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#organizing-your-files)
+1. [Setting up BPIPE](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#setting-up-bpipe)
 1. [(Optional) Modifying the standard pipeline](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#optional-modifying-the-standard-pipeline)
-1. [Create and Run Batch Script](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#create-and-run-batch-script)
-1. [Calculate Total Brain Volume & Intracranial Volume](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#calculate-total-brain-volume-and-total-intracranial-volume)
-1. [Quality Control](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#quality-control)
-1. [T2-weighted Processing](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#t2-weighted-processing)
+1. [Using a batch script](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#using-a-batch-script)
+1. [Calculating Total Brain & Intracranial Volumes](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#calculating-total-brain-and-intracranial-volumes)
+1. [Quality control](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#quality-control)
+1. [T2-weighted processing](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing#t2-weighted-processing)
 
 ## Preamble
 The [minc-bpipe-library](https://github.com/CobraLab/minc-bpipe-library) consists of a set of tools used to prepare and clean up MRI images for analysis. These tools include, but are not limited to: minc conversion (convert), bias field correction (n4correct), filtering (anlm_denoise, important for ultra high-field MRI datasets), cropping (cutneck), and brain extraction (beast). These instructions describe how to run bpipe on the high performance cluster [Niagara](https://docs.scinet.utoronto.ca/index.php/Niagara_Quickstart). 
@@ -34,7 +34,7 @@ In this example, we have a main study directory `ABC`, with subdirectories `t1w`
 
 This structure can be easily created with the `mkdir` command: `mkdir -p ${SCRATCH}/ABC/{t1w,t2w}`. Follow the [CobraLab instructions](https://github.com/CoBrALab/documentation/wiki/Getting-Started-on-Niagara) for moving files to and from Niagara.
 
-## Setting up the BPIPE Pipeline
+## Setting up BPIPE
 Clone the bpipe library:
 ```
 git clone https://github.com/CobraLab/minc-bpipe-library.git $SCRATCH/minc-bpipe-library
@@ -58,7 +58,7 @@ nano $SCRATCH/minc-bpipe-library/minc-library.bpipe
 * Scroll to the end of the file that has opened in the terminal. Modify the last section to include/exclude preprocessing steps you need. Then save (Ctrl+o then Enter) and close (Ctrl+x) the file. See all BPIPE processing steps [here](https://github.com/CoBrALab/minc-bpipe-library/blob/master/minc-library.bpipe).
 ***
 
-## Create and Run Batch Script
+## Using a batch script
 First create an output directory for the files that will be created from bpipe and change your working directory to the newly created one: 
 ```
 mkdir -p $SCRATCH/ABC/bpipe
@@ -84,7 +84,7 @@ qbatch -N bpipe --chunksize 1 --walltime=8:00:00 ${SCRATCH}/ABC/bpipe/bpipe_jobl
 
 You can check up on your job with `squeue -u $USER` or simply `sq`. Once preprocessing is complete (may take a few days depending on number of files and priority), your files will be in the `bpipe` directory under several different `run-*` folders.
 
-## Calculate Total Brain Volume and Total Intracranial Volume
+## Calculating total brain and intracranial volumes
 Load required modules:
 ```
 module load minc-toolkit minc-toolkit-extras
@@ -105,7 +105,7 @@ For intracanial volume (ICV), we produce values relative to the MNI template (<1
 xfm2det $SCRATCH/ABC/bpipe/run-*/*ICV.xfm > ICV_relative_to_MNI.txt
 ```
 
-## Quality Control
+## Quality control
 Within each `bpipe/run-*` directory, you will have several files, a QC directory and a lsq6 directory. First, you want to make sure that all subjects completed all preprocessing steps. Here is an example script, that will compare the output files with the input files and list the missing subjects and found output files in the terminal:
 
 ```
@@ -148,7 +148,7 @@ scp -r username@niagara.computecanada.ca:/path/to/QC /path/on/local/machine
 
 Look through these QC images and focus on the red/pink mask to make sure (1) that it covers the entire brain and (2) that it doesn't include a lot of skull or other non-brain areas. Rate either 0 (fail), 1 (questionable), and 2 (pass).
 
-## T2-weighted Processing
+## T2-weighted processing
 
 First run the T1-weighted images through bpipe as above. Then copy relevant files into their directories as described below.
 
