@@ -14,8 +14,13 @@ Surface-based metrics (surface-based volume, cortical thickness, and surface are
 * [CBRAIN User Manual](https://portal.cbrain.mcgill.ca/doc/manual/manual.html)
 * [CIVET Command Line Instructions](https://github.com/CobraLab/documentation/wiki/Cortical-Thickness-&-Surface-Analysis-with-CIVET) (via CobraLab)
 
-### MAGeT (coming soon)
+### [MAGeT](https://github.com/katielavigne/documentation/wiki/MAGeT-Processing)
 Volume-based metrics (for us, this is mainly volume of the hippocampus and its subfields) are calculated using the [MAGeTbrain](http://cobralab.ca/software/MAGeTbrain/) algorithm.
+
+**External documentation**
+* [MAGeTbrain](https://github.com/CoBrALab/MAGeTbrain)
+* [Atlases](https://github.com/CoBrALab/atlases)
+* [Wiki](https://github.com/CobraLab/documentation/wiki/MAGeTBrain)
 
 ### Quantitative T1 Sampling (coming soon)
 
