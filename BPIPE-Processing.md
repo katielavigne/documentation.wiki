@@ -19,20 +19,19 @@ In order to use Niagara you must:
 ## Organizing your files
 To simplify your code, all files of the same scan type (e.g., T1-weighted, T2-weighted) should be in a single directory. All files should also be named in the following convention: `prefix_subjectID_scantype.mnc`. For example, if your study is called "ABC", your subject ID is 101, and your scan type is T1-weighted, the filename would be `ABC_101_T1.mnc`.
 
-In this example, we have a main study directory `ABC`, with subdirectories `t1w` for T1-weighted images and `t2w` for T2-weighted images.
+In this example, we have subdirectories `t1w` for T1-weighted images and `t2w` for T2-weighted images.
 ```
--ABC
---t1w
----ABC_101_T1.mnc
----ABC_102_T1.mnc
----ABC_103_T1.mnc
---t2w
----ABC_101_T2.mnc
----ABC_102_T2.mnc
----ABC_103_T2.mnc
+-t1w
+--ABC_101_T1.mnc
+--ABC_102_T1.mnc
+--ABC_103_T1.mnc
+-t2w
+--ABC_101_T2.mnc
+--ABC_102_T2.mnc
+--ABC_103_T2.mnc
 ```
 
-This structure can be easily created with the `mkdir` command: `mkdir -p ${SCRATCH}/ABC/{t1w,t2w}`. Follow the [CobraLab instructions](https://github.com/CoBrALab/documentation/wiki/Getting-Started-on-Niagara) for moving files to and from Niagara.
+This structure can be easily created with the `mkdir` command: `mkdir -p ${SCRATCH}/{t1w,t2w}`. Follow the [CobraLab instructions](https://github.com/CoBrALab/documentation/wiki/Getting-Started-on-Niagara) for moving files to and from Niagara.
 
 ## Setting up BPIPE
 Clone the bpipe library:
@@ -61,13 +60,13 @@ nano $SCRATCH/minc-bpipe-library/minc-library.bpipe
 ## Using a batch script
 First create an output directory for the files that will be created from bpipe and change your working directory to the newly created one: 
 ```
-mkdir -p $SCRATCH/ABC/bpipe
-cd $SCRATCH/ABC/bpipe
+mkdir -p $SCRATCH/bpipe
+cd $SCRATCH/bpipe
 ```
 
-Generate a job list which will tell Niagara which commands to run (modify `$SCRATCH/ABC/t1w/*.mnc` if you have a different directory structure):
+Generate a job list which will tell Niagara which commands to run (modify `$SCRATCH/t1w/*.mnc` if you have a different directory structure):
 ```
-$SCRATCH/minc-bpipe-library/bpipe-batch.sh $SCRATCH/minc-bpipe-library/pipeline.bpipe $SCRATCH/ABC/t1w/*.mnc > $SCRATCH/ABC/bpipe/bpipe_joblist
+$SCRATCH/minc-bpipe-library/bpipe-batch.sh $SCRATCH/minc-bpipe-library/pipeline.bpipe $SCRATCH/t1w/*.mnc > $SCRATCH/bpipe/bpipe_joblist
 ```
 
 * Note: If you are using NIFTI images (.nii) replace `*.mnc` above with `*.nii` and make sure to use the `convert` option in `minc-library.bpipe` (it is part of the default pipeline).
@@ -79,7 +78,7 @@ module load cobralab
 
 Run pipeline with qbatch:
 ```
-qbatch -N bpipe --chunksize 1 --walltime=8:00:00 ${SCRATCH}/ABC/bpipe/bpipe_joblist
+qbatch -N bpipe --chunksize 1 --walltime=8:00:00 ${SCRATCH}/bpipe/bpipe_joblist
 ```
 
 You can check up on your job with `squeue -u $USER` or simply `sq`. Once preprocessing is complete (may take a few days depending on number of files and priority), your files will be in the `bpipe` directory under several different `run-*` folders.
@@ -92,17 +91,17 @@ module load minc-toolkit minc-toolkit-extras
 
 Calculate total brain volume (in mm3s, excluding ventricles):
 ```
-collect_volumes.sh $SCRATCH/ABC/bpipe/run-*/*brainvolume.mnc > TBV_brainvolumes.csv
+collect_volumes.sh $SCRATCH/bpipe/run-*/*brainvolume.mnc > ${SCRATCH}/bpipe/TBV_brainvolumes.csv
 ```
 
 Calculate total mask volume (in mm3s, including inner non-brain tissue, such as ventricles):
 ```
-collect_volumes.sh $SCRATCH/ABC/bpipe/run-*/*cutneckapplyautocrop.beastmask.mnc > TBV_maskvolumes.csv
+collect_volumes.sh $SCRATCH/bpipe/run-*/*cutneckapplyautocrop.beastmask.mnc > ${SCRATCH}/bpipe/TBV_maskvolumes.csv
 ```
 
 For intracanial volume (ICV), we produce values relative to the MNI template (<1 = smaller than MNI, >1 = larger than MNI). Absolute values in mm3s could theoretically be calculated by multiplying these values by the MNI skull volume but this is not currently available. Calculating relative ICV uses xfm2det:
 ```
-xfm2det $SCRATCH/ABC/bpipe/run-*/*ICV.xfm > ICV_relative_to_MNI.txt
+xfm2det $SCRATCH/bpipe/run-*/*ICV.xfm > ${SCRATCH}/bpipe/ICV_relative_to_MNI.txt
 ```
 
 ## Quality control
@@ -112,12 +111,12 @@ Within each `bpipe/run-*` directory, you will have several files, a QC directory
 #!/bin/bash
 # CHECK FOR BPIPE MISSING FILES AND OUTPUT TEXT
 
-t1dir="$SCRATCH/ABC/t1w" # modify if different directory structure
-bpipedir="$SCRATCH/ABC/bpipe" # modify if different directory structure
+t1dir="$SCRATCH/t1w" # modify if different directory structure
+bpipedir="$SCRATCH/bpipe" # modify if different directory structure
 
 for file in `ls ${t1dir}`
 do
-  if [ ! -f ${bpipedir}/run-*/$(basename ${file}).n4correct.anlm_denoise.cutneckapplyautocrop.beastmask.mnc ]; then
+  if [ ! -f ${bpipedir}/run-*/$(basename ${file}).convert.n4correct.cutneckapplyautocrop.beastmask.mnc ]; then
     echo ${file} incomplete...
     nfiles=$(find ${bpipedir} -name "${file}"* | wc -l)
     if [ ${nfiles} -eq 0 ]; then
@@ -137,8 +136,8 @@ You can also copy the QC folder to your local machine (or view them in Niagara u
 
 To create a QC folder and download the .jpg outputs:
 ```
-mkdir $SCRATCH/ABC/bpipe/QC
-cp $SCRATCH/ABC/bpipe/run-*/QC/*.jpg $SCRATCH/ABC/bpipe/QC
+mkdir $SCRATCH/bpipe/QC
+cp $SCRATCH/bpipe/run-*/QC/*.jpg $SCRATCH/bpipe/QC
 ```
 
 Then `exit` out of Niagara and download to your local machine (replace with appropriate username and paths):
@@ -154,17 +153,17 @@ First run the T1-weighted images through bpipe as above. Then copy relevant file
 
 Create the directories:
 ```
-mkdir -p ${SCRATCH}/ABC/{t1w-n4correct-cutneck,t2-corrected,beastmask,t2w}
+mkdir -p ${SCRATCH}/{t1w-n4correct-cutneck,t2-corrected,beastmask,t2w}
 ```
 
 Copy T1-weighted cutneck files:
 ```
-find $SCRATCH/ABC/bpipe -name *cutneckapplyautocrop.mnc -exec cp {} ${SCRATCH}/ABC/t1w-n4correct-cutneck/ \;
+find $SCRATCH/bpipe -name *cutneckapplyautocrop.mnc -exec cp {} ${SCRATCH}/t1w-n4correct-cutneck/ \;
 ```
 
 Copy T1-weighted mask files:
 ```
-find $SCRATCH/ABC/bpipe -name *cutneckapplyautocrop.beastmask.mnc -exec cp {} ${SCRATCH}/ABC/beastmask/ \;
+find $SCRATCH/bpipe -name *cutneckapplyautocrop.beastmask.mnc -exec cp {} ${SCRATCH}/beastmask/ \;
 ```
 
 Raw T2-weighted files should already be in the `t2w` folder as described above. T2-corrected files will be created in the next step so no need to move any files to that directory.
@@ -174,10 +173,10 @@ Create (`nano t2bpipe.sh`), make executable (`chmod +x t2bpipe.sh`) and run (`./
 #!/bin/bash
 # Run intrasubject-N4_extract on T2-weighted images.
 
-T2in="$SCRATCH/ABC/t2w"
-T1n4="$SCRATCH/ABC/t1w-n4correct-cutneck"
-T1beast="$SCRATCH/ABC/beastmask"
-T2out="$SCRATCH/ABC/t2-corrected"
+T2in="$SCRATCH/t2w"
+T1n4="$SCRATCH/t1w-n4correct-cutneck"
+T1beast="$SCRATCH/beastmask"
+T2out="$SCRATCH/t2-corrected"
 
 for file in ${T2in}/*.mnc; do
   fname=${file##*/}
@@ -197,7 +196,7 @@ mv tmp.txt T2_joblist.txt
 # Run
 module load cobralab
 
-qbatch -N t2_bpipe --chunksize 20 --walltime=0:20:00 ${SCRATCH}/LAM/bpipe/t2/T2_joblist.txt
+qbatch -N t2_bpipe --chunksize 20 --walltime=0:20:00 ${SCRATCH}/bpipe/T2_joblist.txt
 ```
 
 This script skips subjects missing T1w files and puts the relevant IDs into the "missingfiles.txt" file. Look at this file afterwards (or while the jobs are running) and try to determine why those files are missing.
