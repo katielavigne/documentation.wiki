@@ -1,15 +1,11 @@
 # Preamble
-Volume-based metrics (for us, this is mainly volume of the hippocampus and its subfields) are calculated using [MAGeTbrain](http://cobralab.ca/software/MAGeTbrain/). The first step is to select 21 subjects from your sample to use as templates. These subjects should all have good quality T1-weighted (and T2-weighted, if available) scans and they should be representative of your sample (approximately half controls/patients, half males/females, and similar age distribution to your sample). MAGeT is run on Niagara using [BPIPE processed](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing) data. If you have T2-weighted data, it is preferable to use that for hippocampal segmentation as it provides better visualization.
+We primarily use [MAGeTbrain](http://cobralab.ca/software/MAGeTbrain/) to measure brain volumes, particularly of the hippocampus, its subfields, and adjacent areas. The first step is to select 21 subjects from your sample to use as templates. These subjects should all have good quality T1-weighted (and T2-weighted, if available) scans and they should be representative of your sample (approximately half controls/patients, half males/females, and similar age distribution to your sample). MAGeT is run on [Niagara](https://docs.alliancecan.ca/wiki/Niagara) using [BPIPE processed](https://github.com/katielavigne/documentation/wiki/BPIPE-Processing) data. If you have T2-weighted images, it is preferable to use those as they provide better visualization of subcortical areas.
 
 ## Setting up MAGeT
 Once you've logged into Niagara, create a MAGeT directory in your scratch:
 
 ```
-mkdir -p ${SCRATCH}/maget-t1
-```
-Or, for **T2-weighted** images: 
-```
-mkdir -p ${SCRATCH}/maget-t2
+mkdir -p ${SCRATCH}/maget
 ```
 Load required modules:
 ```
@@ -26,13 +22,9 @@ Source MAGeTbrain:
 ```
 source $SCRATCH/MAGeTbrain/bin/activate
 ```
-Change directory to the maget-t# directory you created:
+Change directory to the maget directory you created:
 ```
-cd $SCRATCH/maget-t1
-``` 
-Or, for **T2-weighted** images:
-```
-cd $SCRATCH/maget-t2
+cd $SCRATCH/maget
 ```
 Initialize the MAGeTbrain directory structure:
 ```
@@ -41,50 +33,34 @@ mb init
 This will create an input folder with a full MAGeTbrain directory tree.
 
 ## Setting up your data
-You must then copy (`cp`) or link (`ln`) all your files to the relevant directories just created.
+You must then copy (`cp`) all your files to the relevant directories just created.
 
-Link all files to `subjects/brains`:
+Copy BEaST extracted files to `input/subjects/brains`:
+* T1-weighted: `find ${SCRATCH}/bpipe/t1w -name *"cutneckapplyautocrop.beastextract.mnc" -exec cp {} ${SCRATCH}/maget/input/subjects/brains \;`
+* T2-weighted: `find $SCRATCH/t2-corrected/ -name *"T2_corrected.mnc" -exec cp {} ${SCRATCH}/maget/input/subjects/brains \;`
+
+Copy template files to templates/brains directory. First, create a `template_subjects.txt` file and enter your 21 template subject IDs on separate lines. These subject IDs must correspond to the original BPIPE input filenames, excluding the file extension (`.mnc`):
 ```
-find ${SCRATCH}/bpipe/t1w -name *"cutneckapplyautocrop.beastextract.mnc" -exec cp {} input/subjects/brains \;
+nano $SCRATCH/maget/template_subjects.txt
 ```
-Or, for **T2-weighted** images:
+![image](https://user-images.githubusercontent.com/38912376/175191173-8e33c8f8-965a-45b5-8db2-b2a368c878dc.png)
+Save (Ctrl+o, then Enter) and close (Ctrl+x) the file.
+
+Read text file and copy images to relevant directories:
+* T1-weighted: `while read line; do cp $SCRATCH/maget/input/subjects/brains/${line}.convert.n4correct.cutneckapplyautocrop.beastextract.mnc ${SCRATCH}/maget/input/templates/brains/; done < $SCRATCH/maget/template_subjects.txt`
+* T2-weighted: `while read line; do cp $SCRATCH/t2-corrected/${line}_T2_corrected.mnc ${SCRATCH}/maget/input/templates/brains/; done < ${SCRATCH}/maget/template_subjects.txt`
+Copy atlas labels to atlases directory (this example is for the [hippocampus-white-matter atlas](https://github.com/CoBrALab/atlases)):
 ```
-find $SCRATCH/t2-corrected/ -name *"T2_corrected.mnc" -exec cp {} input/subjects/brains \;
-```
-Link template files to templates/brains directory. First, create a .txt file with template subject IDs on separate lines (e.g., template_subjects.txt):
-```
-nano $SCRATCH/LAM/maget-t1/template_subjects.txt
-```
-Or, for **T2-weighted** images:
-```
-nano $SCRATCH/LAM/maget-t2/template_subjects.txt
-```
-Read text file and copy images:
-```
-while read line; do cp $SCRATCH/maget-t1/input/subjects/brains/${line}.n4correctcutneckapplyautocrop.beastextract.mnc input/templates/brains/; done < $SCRATCH/maget-t1/template_subjects.txt
-```
-Or, for **T2-weighted** images:
-```
-while read line; do cp $SCRATCH/t2-corrected/${line}_T2_corrected.mnc input/templates/brains/; done < template_subjects.txt
-```
-Copy atlas labels to atlases directory (this example is for hippocampus, subfields, and surrounding white matter structures (see [atlases](https://github.com/CoBrALab/atlases)):
-```
-cp /project/m/mchakrav/atlases_from_git/hippocampus-whitematter/labels/brain?_labels.mnc input/atlases/labels
+cp /project/m/mchakrav/atlases_from_git/hippocampus-whitematter/labels/brain?_labels.mnc ${SCRATCH}/maget/input/atlases/labels
 ```
 Copy atlas images to atlases directory:
-```
-cp /project/m/mchakrav/atlases_from_git/T1_extracted/brain?.mnc input/atlases/brains/
-```
-Or, for **T2-weighted** images:
-```
-cp /project/m/mchakrav/atlases_from_git/T2_extracted/brain?_t2.mnc input/atlases/brains/
-rename _t2.mnc .mnc input/atlases/brains/*
-```
+* T1-weighted: `cp /project/m/mchakrav/atlases_from_git/T1_extracted/brain?.mnc ${SCRATCH}/maget/input/atlases/brains/`
+* T2-weighted: `cp /project/m/mchakrav/atlases_from_git/T2_extracted/brain?_t2.mnc ${SCRATCH}/maget/input/atlases/brains/` & `rename _t2.mnc .mnc input/atlases/brains/*`
 > Note. If using morpho branch, copy model files to model directories:
 ```
-cp /project/m/mchakrav/atlases-morpho/morpho_models/hc_amyg_cerebellum/model/brains/model_extracted.mnc input/model/brains/
-cp /project/m/mchakrav/atlases-morpho/morpho_models/hc_amyg_cerebellum/model/objects_hc/* input/model/objects/
-cp /project/m/mchakrav/atlases-morpho/morpho_models/hc_amyg_cerebellum/model/xfms/* input/model/xfms/
+cp /project/m/mchakrav/atlases-morpho/morpho_models/hc_amyg_cerebellum/model/brains/model_extracted.mnc ${SCRATCH}/maget/input/model/brains/
+cp /project/m/mchakrav/atlases-morpho/morpho_models/hc_amyg_cerebellum/model/objects_hc/* ${SCRATCH}/maget/input/model/objects/
+cp /project/m/mchakrav/atlases-morpho/morpho_models/hc_amyg_cerebellum/model/xfms/* ${SCRATCH}/maget/input/model/xfms/
 ```
 ## Run MAGeT
 Check if directories are well-populated (no output = good):
@@ -141,7 +117,7 @@ STAGE_RESAMPLE (label propagation): {'procs': None, 'walltime': '1:00:00'},
 STAGE_VOTE (label fusion): {'procs': 5, 'walltime': '12:00:00'},
 STAGE_TAR (tar intermediate files): {'procs': 8, 'walltime': '1:00:00'}}
 ```
-Issues usually occur at the REG_ATLAS and VOT stages. Examples of how to modify: 
+Issues usually occur at the REG_ATLAS and VOTE stages. Examples of how to modify: 
 ```
 mb run --stage-templatelib-walltime 24:00:00 --stage-templatelib-procs 2
 mb --save run -j 3 –stage-voting-procs 3 --stage-voting-walltime 24:00:00
@@ -151,7 +127,7 @@ You can check on your job with `squeue -u $USER` or `sq`. Once preprocessing is 
 ## Acquiring volumes
 Volumes can be converted to .csv as follows:
 ```
-collect_volumes.sh output/fusion/majority_vote/* > volumes.csv
+collect_volumes.sh ${SCRATCH}/maget/output/fusion/majority_vote/* > volumes.csv
 ```
 Then use `scp` or `rsync` to copy it to your machine.
 > Note: If you've run MAGeT morpho, the displacement & surface area files are the "*5mm_blur.txt" files (see [instructions](https://github.com/CobraLab/documentation/wiki/MAGeTbrain-Morphology)).
@@ -164,8 +140,8 @@ The most important files to backup are those you want to use for analysis (e.g.,
 
 Here are some example commands to backup the relevant MAGeT files. First, in your Niagara MAGeT directory, create lists for input and template brains:
 ```
-ls input/subjects/brains/ > input_subject_brains.txt
-ls input/templates/brains > input_templates_brains.txt
+ls ${SCRATCH}/maget/input/subjects/brains/ > ${SCRATCH}/maget/input_subject_brains.txt
+ls ${SCRATCH}/maget/input/templates/brains > ${SCRATCH}/maget/input_templates_brains.txt
 ```
 Then, login to the remote server where you would like to backup your files and `rsync` the relevant output directories:
 ```
@@ -185,7 +161,7 @@ Copy the top few lines into a README.txt file and add any additional information
 MAGeT run for subjects up to 8087_1 and 7060_3.
 MAGeTBrain version info:
 commit cc3d16d9df8511bb9c3d2425b38a95183061d2c4 (HEAD -> simplified-labelmask, origin/simplified-labelmask, origin/HEAD)
-Author: Gabriel A. Devenyi <gdevenyi@gmail.com>
+Author: Gabriel A. Devenyi <email redacted>
 Date:   Tue Mar 23 10:30:26 2021 -0400
 
 Backed up output/templatemasks and output/registrations so that future runs of MAGeT with new subjects can copy these directories into a new MAGeT directory and skip atlas-to-template registration step.
@@ -210,9 +186,9 @@ cp /project/m/mchakrav/atlases_from_git/T2_extracted/brain?_t2.mnc input/atlases
 for file in `ls input/atlases/brains`; do mv input/atlases/brains/${file} input/atlases/brains/${file/_t2.mnc/.mnc}; done
 ```
 ## Quality control
-The best way to QC is to overlay each subjects' labels onto their input file in [Display](https://www.bic.mni.mcgill.ca/software/Display/Display.html). Download the labels (`output/fusion/majority_vote/*.mnc`) and images (`input/subjects/brains/*.mnc`) to your computer and examine them:
+The best way to QC is to overlay each subjects' labels onto their input file in [Display](https://www.bic.mni.mcgill.ca/software/Display/Display.html). Download the labels (`${SCRATCH}/maget/output/fusion/majority_vote/*.mnc`) and images (`${SCRATCH}/maget/input/subjects/brains/*.mnc`) to your computer and examine them:
 ```
-Display -gray LAM_7001_1_T2_corrected.mnc -label LAM_7001_2_T2_corrected_labels.mnc
+Display -gray ABC_101_T2_corrected.mnc -label ABC_101_T2_corrected_labels.mnc
 ```
 You can write a loop to go through all subjects by creating a list of files to loop through, for example:
 ```
@@ -222,8 +198,8 @@ You can write a loop to go through all subjects by creating a list of files to l
 source /opt/minc/1.9.17/minc-toolkit-config.sh
 
 while read subj; do
-  file=FEP*_${subj}*.cutneckapplyautocrop.beastextract.mnc
-  labels=FEP*_${subj}*.cutneckapplyautocrop.beastextract_labels.mnc
+  file=${subj}*.cutneckapplyautocrop.beastextract.mnc
+  labels=${subj}*.cutneckapplyautocrop.beastextract_labels.mnc
   if [ -f ${file} ];then
     Display -gray ${file} -label ${labels}
   fi
@@ -232,9 +208,9 @@ done < files.txt
 For very large datasets, where this is not feasible, you can [generate QC images](https://github.com/CobraLab/documentation/wiki/Generating-MAGeTbrain-Quality-Control-Images). Here is one example of how to do it on the CIC:
 ```
 #!/bin/bash
-dir="/data/lepage/TOPSY/data/processed/maget/july2020/maget_left"
-imgdir="${dir}/input_subjects_brains"
-labeldir="${dir}/output/fusion/majority_vote"
+dir="/path/to/maget/dir"
+imgdir="/path/to/inputs"
+labeldir="/path/to/output/fusion/majority_vote"
 
 mkdir -p ${dir}/QC
 for subj in `ls ${imgdir}`; do
@@ -246,7 +222,7 @@ for subj in `ls ${imgdir}`; do
   fi
 done
 ```
-Then run your script on the CIC cluster as follows:
+Then run your script on the CIC as follows:
 ```
 module load qbatch minc-toolkit/1.9.18 minc-toolkit-extras/1.0
 qbatch -N QC --chunksize 1 --walltime=0:10:00 magetQCjob.txt
