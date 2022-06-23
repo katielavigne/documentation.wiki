@@ -36,8 +36,14 @@ This will create an input folder with a full MAGeTbrain directory tree.
 You must then copy (`cp`) all your files to the relevant directories just created.
 
 Copy BEaST extracted files to `input/subjects/brains`:
-* T1-weighted: `find ${SCRATCH}/bpipe/t1w -name *"cutneckapplyautocrop.beastextract.mnc" -exec cp {} ${SCRATCH}/maget/input/subjects/brains \;`
-* T2-weighted: `find $SCRATCH/t2-corrected/ -name *"T2_corrected.mnc" -exec cp {} ${SCRATCH}/maget/input/subjects/brains \;`
+* T1-weighted: 
+```
+find ${SCRATCH}/bpipe/t1w -name *"cutneckapplyautocrop.beastextract.mnc" -exec cp {} ${SCRATCH}/maget/input/subjects/brains \;
+```
+* T2-weighted: 
+```
+find $SCRATCH/t2-corrected/ -name *"T2_corrected.mnc" -exec cp {} ${SCRATCH}/maget/input/subjects/brains \;
+```
 
 Copy template files to templates/brains directory. First, create a `template_subjects.txt` file and enter your 21 template subject IDs on separate lines. These subject IDs must correspond to the original BPIPE input filenames, excluding the file extension (`.mnc`):
 ```
@@ -47,15 +53,27 @@ nano $SCRATCH/maget/template_subjects.txt
 Save (Ctrl+o, then Enter) and close (Ctrl+x) the file.
 
 Read text file and copy images to relevant directories:
-* T1-weighted: `while read line; do cp $SCRATCH/maget/input/subjects/brains/${line}.convert.n4correct.cutneckapplyautocrop.beastextract.mnc ${SCRATCH}/maget/input/templates/brains/; done < $SCRATCH/maget/template_subjects.txt`
-* T2-weighted: `while read line; do cp $SCRATCH/t2-corrected/${line}_T2_corrected.mnc ${SCRATCH}/maget/input/templates/brains/; done < ${SCRATCH}/maget/template_subjects.txt`
+* T1-weighted: 
+```
+while read line; do cp $SCRATCH/maget/input/subjects/brains/${line}.convert.n4correct.cutneckapplyautocrop.beastextract.mnc ${SCRATCH}/maget/input/templates/brains/; done < $SCRATCH/maget/template_subjects.txt
+```
+* T2-weighted: 
+```
+while read line; do cp $SCRATCH/t2-corrected/${line}_T2_corrected.mnc ${SCRATCH}/maget/input/templates/brains/; done < ${SCRATCH}/maget/template_subjects.txt
+```
 Copy atlas labels to atlases directory (this example is for the [hippocampus-white-matter atlas](https://github.com/CoBrALab/atlases)):
 ```
 cp /project/m/mchakrav/atlases_from_git/hippocampus-whitematter/labels/brain?_labels.mnc ${SCRATCH}/maget/input/atlases/labels
 ```
 Copy atlas images to atlases directory:
-* T1-weighted: `cp /project/m/mchakrav/atlases_from_git/T1_extracted/brain?.mnc ${SCRATCH}/maget/input/atlases/brains/`
-* T2-weighted: `cp /project/m/mchakrav/atlases_from_git/T2_extracted/brain?_t2.mnc ${SCRATCH}/maget/input/atlases/brains/` & `rename _t2.mnc .mnc input/atlases/brains/*`
+* T1-weighted: 
+```
+cp /project/m/mchakrav/atlases_from_git/T1_extracted/brain?.mnc ${SCRATCH}/maget/input/atlases/brains/
+```
+* T2-weighted: 
+```
+cp /project/m/mchakrav/atlases_from_git/T2_extracted/brain?_t2.mnc ${SCRATCH}/maget/input/atlases/brains/` & `rename _t2.mnc .mnc input/atlases/brains/*
+```
 > Note. If using morpho branch, copy model files to model directories:
 ```
 cp /project/m/mchakrav/atlases-morpho/morpho_models/hc_amyg_cerebellum/model/brains/model_extracted.mnc ${SCRATCH}/maget/input/model/brains/
@@ -158,7 +176,7 @@ git log
 ```
 Copy the top few lines into a README.txt file and add any additional information relevant to your study, e.g:
 ```
-MAGeT run for subjects up to 8087_1 and 7060_3.
+MAGeT run for subjects up to ABC_167 and ABC_250.
 MAGeTBrain version info:
 commit cc3d16d9df8511bb9c3d2425b38a95183061d2c4 (HEAD -> simplified-labelmask, origin/simplified-labelmask, origin/HEAD)
 Author: Gabriel A. Devenyi <email redacted>
@@ -166,24 +184,16 @@ Date:   Tue Mar 23 10:30:26 2021 -0400
 
 Backed up output/templatemasks and output/registrations so that future runs of MAGeT with new subjects can copy these directories into a new MAGeT directory and skip atlas-to-template registration step.
 
-Templates are as follows:
+Templates are as follows: ABC_101_T1, ABC_105_T1, ABC_109_T1, ABC_121_T1, ABC_127_T1, ABC_133_T1, ABC_139_T1, ABC_145_T1, ABC_152_T1, ABC_155_T1, ABC_167_T1, ABC_202_T1, ABC_206_T1, ABC_209_T1, ABC_211_T1, ABC_223_T1, ABC_227_T1, ABC_229_T1, ABC_235_T1, ABC_238_T1, ABC_250_T1
 
-LAM_7008_1_T2_corrected.mnc  LAM_7052_1_T2_corrected.mnc  LAM_8028_1_T2_corrected.mnc
-LAM_7013_1_T2_corrected.mnc  LAM_7053_1_T2_corrected.mnc  LAM_8033_1_T2_corrected.mnc
-LAM_7014_1_T2_corrected.mnc  LAM_7056_1_T2_corrected.mnc  LAM_8049_1_T2_corrected.mnc
-LAM_7035_1_T2_corrected.mnc  LAM_7058_1_T2_corrected.mnc  LAM_8053_1_T2_corrected.mnc
-LAM_7044_1_T2_corrected.mnc  LAM_8005_1_T2_corrected.mnc  LAM_8054_1_T2_corrected.mnc
-LAM_7049_1_T2_corrected.mnc  LAM_8010_1_T2_corrected.mnc  LAM_8057_1_T2_corrected.mnc
-LAM_7050_1_T2_corrected.mnc  LAM_8018_1_T2_corrected.mnc  LAM_8059_1_T2_corrected.mnc
-
-Atlases were copied into input/atlases/{brains,labels} with following commands:
+Atlases were copied into ${SCRATCH}/maget/input/atlases/{brains,labels} with following commands:
 
 # copy labels
-cp /project/m/mchakrav/atlases_from_git/hippocampus-whitematter/labels/brain?_labels.mnc input/atlases/labels
+cp /project/m/mchakrav/atlases_from_git/hippocampus-whitematter/labels/brain?_labels.mnc ${SCRATCH}/maget/input/atlases/labels
 # copy t2 atlases
-cp /project/m/mchakrav/atlases_from_git/T2_extracted/brain?_t2.mnc input/atlases/brains/
+cp /project/m/mchakrav/atlases_from_git/T2_extracted/brain?_t2.mnc ${SCRATCH}/maget/input/atlases/brains/
 # rename t2 atlases
-for file in `ls input/atlases/brains`; do mv input/atlases/brains/${file} input/atlases/brains/${file/_t2.mnc/.mnc}; done
+rename _t2.mnc .mnc ${SCRATCH}/maget/input/atlases/brains/*.mnc
 ```
 ## Quality control
 The best way to QC is to overlay each subjects' labels onto their input file in [Display](https://www.bic.mni.mcgill.ca/software/Display/Display.html). Download the labels (`${SCRATCH}/maget/output/fusion/majority_vote/*.mnc`) and images (`${SCRATCH}/maget/input/subjects/brains/*.mnc`) to your computer and examine them:
