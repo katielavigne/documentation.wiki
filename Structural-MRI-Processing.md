@@ -24,6 +24,9 @@ Volume-based metrics (for us, this is mainly volume of the hippocampus and its s
 
 ### Quantitative T1 Sampling (coming soon)
 
+**External documentation**
+* [CobraLab Surface Sampling](https://github.com/CobraLab/documentation/wiki/Surface-Sampling-Using-CIVET-surfaces)
+
 ### FreeSurfer (coming soon)
 
 
