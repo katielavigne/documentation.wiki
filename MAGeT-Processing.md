@@ -72,7 +72,8 @@ cp /project/m/mchakrav/atlases_from_git/T1_extracted/brain?.mnc ${SCRATCH}/maget
 ```
 * T2-weighted: 
 ```
-cp /project/m/mchakrav/atlases_from_git/T2_extracted/brain?_t2.mnc ${SCRATCH}/maget/input/atlases/brains/` & `rename _t2.mnc .mnc input/atlases/brains/*
+cp /project/m/mchakrav/atlases_from_git/T2_extracted/brain?_t2.mnc ${SCRATCH}/maget/input/atlases/brains/
+rename _t2.mnc .mnc input/atlases/brains/*
 ```
 > Note. If using morpho branch, copy model files to model directories:
 ```
