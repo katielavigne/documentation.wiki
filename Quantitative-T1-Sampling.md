@@ -57,7 +57,7 @@ qbatch -N qT1_values -c 18 -w 00:01:00 mincstats_job.txt
 ```
 MAGeT qT1 values will be saved for each subject, which can then be read in Matlab/Python, similar to CIVET thickness files.
 
-# CIVET vertices
+# CIVET surfaces
 Modify the following script, save as `civet_qT1.sh`, and make executable with `chmod +x civet_qT1.sh`:
 ```
 #!/bin/bash
