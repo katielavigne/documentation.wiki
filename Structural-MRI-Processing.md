@@ -24,6 +24,7 @@ Volume-based metrics (for us, this is mainly volume of the hippocampus and its s
 
 ### [Quantitative T1 Sampling](https://github.com/katielavigne/documentation/wiki/Quantitative-T1-Sampling)
 Scripts for computing quantitative T1 (MP2RAGE) values for MAGeT labels and CIVET surfaces.
+
 **External documentation**
 * [CobraLab Surface Sampling](https://github.com/CobraLab/documentation/wiki/Surface-Sampling-Using-CIVET-surfaces)
 
