@@ -22,7 +22,7 @@ Volume-based metrics (for us, this is mainly volume of the hippocampus and its s
 * [Atlases](https://github.com/CoBrALab/atlases)
 * [Wiki](https://github.com/CobraLab/documentation/wiki/MAGeTBrain)
 
-### Quantitative T1 Sampling (coming soon)
+### [Quantitative T1 Sampling](https://github.com/katielavigne/documentation/wiki/Quantitative-T1-Sampling)
 
 **External documentation**
 * [CobraLab Surface Sampling](https://github.com/CobraLab/documentation/wiki/Surface-Sampling-Using-CIVET-surfaces)
