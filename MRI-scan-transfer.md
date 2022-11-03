@@ -34,14 +34,7 @@ If using a Douglas/lab computer connected to Douglas Network/IUSMD:
 ```
 ssh ${username}@cicws05
 ```
-> If working remotely:
-> ```
-> ssh -Y -p 8764 ${username}@ps395560.dreamhostps.com
-> ```
-> Then login to a workstation:
-> ```
-> ssh cicws05
-> ```
+> If working remotely, contact support@douglasneuroinformatics.ca
 
 If you receive a `could not resolve hostname` error, try any number up to cicws41. As of August 2021, cicws02 to cicws04 are not working, cicws05 or higher recommended.
 
