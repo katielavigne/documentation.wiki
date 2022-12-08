@@ -48,6 +48,10 @@ Standardized README File for Psychological Experiments (replace details in squar
 
 [details on administering the experiment, including technical information and verbal instructions/prompts, as applicable]
 
+## Procedure and Conditions
+
+[description of the task procedure and any conditions]
+
 ## Output Files
 
 [list of files output after completion of experiment and what they mean]
@@ -60,13 +64,17 @@ Standardized README File for Psychological Experiments (replace details in squar
 
 [bulleted list of additional features you would like to highlight]
 
-## Upcoming/Planned Features
+## Planned Features
 
 [bulleted list of upcoming or planned features]
 
+## How to Contribute
+
+[description on how others can contribute to the development of this task (e.g., additional features, language translation, etc]
+
 ## Contributors
 
-[list of contributors to the design and development of the experiment, including a contact person & information if desired]
+[list of contributors and their contributions to the design and development of the experiment, including a contact person & information if desired]
 
 ## License & Attribution
 
