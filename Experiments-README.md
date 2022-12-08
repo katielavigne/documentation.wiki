@@ -1,4 +1,4 @@
-Standardized README File for Psychological Experiments (replace details in square brackets [])
+Standardized README File for Psychological Experiments (replace details in square brackets []). See example [here](https://gitlab.pavlovia.org/katielavigne/verbal-fluency/blob/master/readme.md).
 
 # [TITLE]
 
