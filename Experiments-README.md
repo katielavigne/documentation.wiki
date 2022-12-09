@@ -12,9 +12,7 @@ Standardized README File for Psychological Experiments (replace details in squar
 
 **Publication:** [citation of publication or pre-print](DOI URL)
 
-**Primary function assessed:** [primary function assessed]
-
-**Secondary functions assessed:** [list of secondary functions assessed]
+**Function assessed:** [function(s) assessed]
 
 ## Features
 - [ ] Repeatability
