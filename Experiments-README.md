@@ -35,7 +35,7 @@ Standardized README File for Psychological Experiments (replace details in squar
 
 **Platforms:** [list of platforms, e.g., online, offline, fMRI, EEG, MEG]
 
-**Devices:** [list of devices, e.g., PC, smartphone, tablet)
+**Devices:** [list of devices, e.g., PC, smartphone, tablet]
 
 **Species:** [list of species, e.g., human, marmoset, mouse, rat]
 
